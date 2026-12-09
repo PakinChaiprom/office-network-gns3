@@ -1,0 +1,18 @@
+HQ-DSW1#show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        R - Layer3      S - Layer2
+        U - in use
+Group Port-channel  Ports
+-----+------------+-----------------------------------------------------------
+1     Po1(SU)     Fa1/14(P)  Fa1/15(P)
+
+
+HQ-DSW2#show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        R - Layer3      S - Layer2
+        U - in use
+Group Port-channel  Ports
+-----+------------+-----------------------------------------------------------
+1     Po1(SU)     Fa1/14(P)  Fa1/15(P)

@@ -26,6 +26,18 @@ Phase 1 has no HSRP yet, so DSW1's SVIs use `.1` until Phase 2.
 | 999 | NATIVE | – | – | – | no hosts, no SVI |
 | 998 | PARKING | – | – | – | unused ports, no SVI |
 
+## Gateway redundancy (Phase 2)
+
+| VLAN | Virtual IP (HSRP group = VLAN) | HQ-DSW1 | HQ-DSW2 | STP root / HSRP active |
+|---|---|---|---|---|
+| 10 MGMT | `10.10.1.33` | `10.10.1.34` | `10.10.1.35` | HQ-DSW1 |
+| 20 FIN | `10.10.0.193` | `10.10.0.194` | `10.10.0.195` | HQ-DSW1 |
+| 30 OPS | `10.10.0.1` | `10.10.0.2` | `10.10.0.3` | HQ-DSW2 |
+| 40 SRV | `10.10.1.1` | `10.10.1.2` | `10.10.1.3` | HQ-DSW1 |
+| 50 GUEST | `10.10.0.129` | `10.10.0.130` | `10.10.0.131` | HQ-DSW1 |
+
+Active switch: HSRP priority 110, STP priority 4096. Backup: HSRP priority 100, STP priority 8192. Both preempt; the active switch tracks its Fa0/0 uplink with a decrement of 20.
+
 ## DHCP (server: R-HQ, relayed by the DSW SVIs)
 
 | Pool | Excluded (gateways + static) | DHCP range | Addresses / Needed | DNS | Lease |

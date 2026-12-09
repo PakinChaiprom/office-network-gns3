@@ -1,0 +1,119 @@
+FIN> show ip
+
+NAME        : FIN[1]
+IP/MASK     : 10.10.0.203/26
+GATEWAY     : 10.10.0.193
+DNS         : 10.10.1.5  10.10.1.6
+DHCP SERVER : 10.10.255.1
+DHCP LEASE  : 80067, 86400/43200/75600
+MAC         : 00:50:79:66:68:00
+LPORT       : 20052
+RHOST:PORT  : 127.0.0.1:20053
+MTU         : 1500
+
+FIN> ping 10.10.0.193
+
+84 bytes from 10.10.0.193 icmp_seq=1 ttl=255 time=9.733 ms
+84 bytes from 10.10.0.193 icmp_seq=2 ttl=255 time=72.895 ms
+84 bytes from 10.10.0.193 icmp_seq=3 ttl=255 time=4.556 ms
+84 bytes from 10.10.0.193 icmp_seq=4 ttl=255 time=24.021 ms
+84 bytes from 10.10.0.193 icmp_seq=5 ttl=255 time=0.676 ms
+
+FIN> ping 10.10.0.4
+
+84 bytes from 10.10.0.4 icmp_seq=1 ttl=63 time=38.717 ms
+84 bytes from 10.10.0.4 icmp_seq=2 ttl=63 time=13.128 ms
+84 bytes from 10.10.0.4 icmp_seq=3 ttl=63 time=13.119 ms
+84 bytes from 10.10.0.4 icmp_seq=4 ttl=63 time=14.009 ms
+84 bytes from 10.10.0.4 icmp_seq=5 ttl=63 time=11.936 ms
+
+
+GUEST> show ip
+
+NAME        : GUEST[1]
+IP/MASK     : 10.10.0.139/26
+GATEWAY     : 10.10.0.129
+DNS         : 198.51.100.1
+DHCP SERVER : 10.10.255.1
+DHCP LEASE  : 7950, 14400/7200/12600
+MAC         : 00:50:79:66:68:02
+LPORT       : 20056
+RHOST:PORT  : 127.0.0.1:20057
+MTU         : 1500
+
+GUEST> ping 10.10.0.129
+
+84 bytes from 10.10.0.129 icmp_seq=1 ttl=255 time=71.941 ms
+84 bytes from 10.10.0.129 icmp_seq=2 ttl=255 time=10.197 ms
+84 bytes from 10.10.0.129 icmp_seq=3 ttl=255 time=6.337 ms
+84 bytes from 10.10.0.129 icmp_seq=4 ttl=255 time=1.411 ms
+84 bytes from 10.10.0.129 icmp_seq=5 ttl=255 time=0.838 ms
+
+GUEST> ping 10.10.0.203
+
+84 bytes from 10.10.0.203 icmp_seq=1 ttl=63 time=28.178 ms
+84 bytes from 10.10.0.203 icmp_seq=2 ttl=63 time=13.859 ms
+84 bytes from 10.10.0.203 icmp_seq=3 ttl=63 time=11.928 ms
+84 bytes from 10.10.0.203 icmp_seq=4 ttl=63 time=14.889 ms
+84 bytes from 10.10.0.203 icmp_seq=5 ttl=63 time=12.062 ms
+
+
+IT(MGMT)> show ip
+
+NAME        : IT(MGMT)[1]
+IP/MASK     : 10.10.1.43/27
+GATEWAY     : 10.10.1.33
+DNS         : 10.10.1.5  10.10.1.6
+DHCP SERVER : 10.10.255.1
+DHCP LEASE  : 79698, 86400/43200/75600
+MAC         : 00:50:79:66:68:03
+LPORT       : 20058
+RHOST:PORT  : 127.0.0.1:20059
+MTU         : 1500
+
+IT(MGMT)> ping 10.10.1.33
+
+84 bytes from 10.10.1.33 icmp_seq=1 ttl=255 time=8.735 ms
+84 bytes from 10.10.1.33 icmp_seq=2 ttl=255 time=1.319 ms
+84 bytes from 10.10.1.33 icmp_seq=3 ttl=255 time=1.388 ms
+84 bytes from 10.10.1.33 icmp_seq=4 ttl=255 time=1.199 ms
+84 bytes from 10.10.1.33 icmp_seq=5 ttl=255 time=2.886 ms
+
+IT(MGMT)> ping 10.10.0.139
+
+84 bytes from 10.10.0.139 icmp_seq=1 ttl=63 time=17.180 ms
+84 bytes from 10.10.0.139 icmp_seq=2 ttl=63 time=20.991 ms
+84 bytes from 10.10.0.139 icmp_seq=3 ttl=63 time=22.677 ms
+84 bytes from 10.10.0.139 icmp_seq=4 ttl=63 time=19.734 ms
+84 bytes from 10.10.0.139 icmp_seq=5 ttl=63 time=15.925 ms
+
+
+OPS> show ip
+
+NAME        : OPS[1]
+IP/MASK     : 10.10.0.4/25
+GATEWAY     : 10.10.0.1
+DNS         : 10.10.1.5  10.10.1.6
+DHCP SERVER : 10.10.255.1
+DHCP LEASE  : 79618, 86400/43200/75600
+MAC         : 00:50:79:66:68:01
+LPORT       : 20054
+RHOST:PORT  : 127.0.0.1:20055
+MTU         : 1500
+
+OPS> ping 10.10.0.1
+
+84 bytes from 10.10.0.1 icmp_seq=1 ttl=255 time=10.581 ms
+84 bytes from 10.10.0.1 icmp_seq=2 ttl=255 time=2.184 ms
+84 bytes from 10.10.0.1 icmp_seq=3 ttl=255 time=4.417 ms
+84 bytes from 10.10.0.1 icmp_seq=4 ttl=255 time=2.469 ms
+84 bytes from 10.10.0.1 icmp_seq=5 ttl=255 time=2.667 ms
+
+OPS> ping 10.10.1.43
+
+84 bytes from 10.10.1.43 icmp_seq=1 ttl=63 time=12.708 ms
+84 bytes from 10.10.1.43 icmp_seq=2 ttl=63 time=12.348 ms
+84 bytes from 10.10.1.43 icmp_seq=3 ttl=63 time=19.772 ms
+84 bytes from 10.10.1.43 icmp_seq=4 ttl=63 time=20.519 ms
+84 bytes from 10.10.1.43 icmp_seq=5 ttl=63 time=18.657 ms
+

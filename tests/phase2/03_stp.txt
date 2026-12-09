@@ -1,0 +1,207 @@
+HQ-ASW1#show spanning-tree vlan 20
+
+ VLAN20 is executing the ieee compatible Spanning Tree protocol
+  Bridge Identifier has priority 32768, address c403.06e3.0002
+  Configured hello time 2, max age 20, forward delay 15
+  Current root has priority 4096, address c402.069a.0002
+  Root port is 41 (FastEthernet1/0), cost of root path is 19
+  Topology change flag not set, detected flag not set
+  Number of topology changes 1 last change occurred 01:43:42 ago
+          from FastEthernet1/0
+  Times:  hold 1, topology change 35, notification 2
+          hello 2, max age 20, forward delay 15
+  Timers: hello 0, topology change 0, notification 0, aging 300
+
+ Port 41 (FastEthernet1/0) of VLAN20 is forwarding
+   Port path cost 19, Port priority 128, Port Identifier 128.41.
+   Designated root has priority 4096, address c402.069a.0002
+   Designated bridge has priority 4096, address c402.069a.0002
+   Designated port id is 128.41, designated path cost 0
+   Timers: message age 2, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 1, received 3128
+
+ Port 42 (FastEthernet1/1) of VLAN20 is blocking
+   Port path cost 19, Port priority 128, Port Identifier 128.42.
+   Designated root has priority 4096, address c402.069a.0002
+   Designated bridge has priority 8192, address c404.078b.0002
+   Designated port id is 128.41, designated path cost 12
+   Timers: message age 3, forward delay 0, hold 0
+   Number of transitions to forwarding state: 0
+   BPDU: sent 1, received 653
+
+ Port 43 (FastEthernet1/2) of VLAN20 is forwarding
+   Port path cost 19, Port priority 128, Port Identifier 128.43.
+   Designated root has priority 4096, address c402.069a.0002
+   Designated bridge has priority 32768, address c403.06e3.0002
+   Designated port id is 128.43, designated path cost 19
+   Timers: message age 0, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 3128, received 0
+   The port is in the portfast mode
+
+
+HQ-ASW1#show spanning-tree vlan 30
+
+ VLAN30 is executing the ieee compatible Spanning Tree protocol
+  Bridge Identifier has priority 32768, address c403.06e3.0003
+  Configured hello time 2, max age 20, forward delay 15
+  Current root has priority 4096, address c404.078b.0003
+  Root port is 42 (FastEthernet1/1), cost of root path is 19
+  Topology change flag not set, detected flag not set
+  Number of topology changes 4 last change occurred 00:21:38 ago
+          from FastEthernet1/1
+  Times:  hold 1, topology change 35, notification 2
+          hello 2, max age 20, forward delay 15
+  Timers: hello 0, topology change 0, notification 0, aging 300
+
+ Port 41 (FastEthernet1/0) of VLAN30 is blocking
+   Port path cost 19, Port priority 128, Port Identifier 128.41.
+   Designated root has priority 4096, address c404.078b.0003
+   Designated bridge has priority 8192, address c402.069a.0003
+   Designated port id is 128.41, designated path cost 12
+   Timers: message age 3, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 3, received 3143
+
+ Port 42 (FastEthernet1/1) of VLAN30 is forwarding
+   Port path cost 19, Port priority 128, Port Identifier 128.42.
+   Designated root has priority 4096, address c404.078b.0003
+   Designated bridge has priority 4096, address c404.078b.0003
+   Designated port id is 128.41, designated path cost 0
+   Timers: message age 1, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 2, received 666
+
+ Port 44 (FastEthernet1/3) of VLAN30 is forwarding
+   Port path cost 19, Port priority 128, Port Identifier 128.44.
+   Designated root has priority 4096, address c404.078b.0003
+   Designated bridge has priority 32768, address c403.06e3.0003
+   Designated port id is 128.44, designated path cost 19
+   Timers: message age 0, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 3135, received 0
+   The port is in the portfast mode
+
+
+HQ-DSW1#show spanning-tree vlan 20
+
+ VLAN20 is executing the ieee compatible Spanning Tree protocol
+  Bridge Identifier has priority 4096, address c402.069a.0002
+  Configured hello time 2, max age 20, forward delay 15
+  We are the root of the spanning tree
+  Topology change flag not set, detected flag not set
+  Number of topology changes 2 last change occurred 00:38:05 ago
+          from Port-channel1
+  Times:  hold 1, topology change 35, notification 2
+          hello 2, max age 20, forward delay 15
+  Timers: hello 1, topology change 0, notification 0, aging 300
+
+ Port 41 (FastEthernet1/0) of VLAN20 is forwarding
+   Port path cost 19, Port priority 128, Port Identifier 128.41.
+   Designated root has priority 4096, address c402.069a.0002
+   Designated bridge has priority 4096, address c402.069a.0002
+   Designated port id is 128.41, designated path cost 0
+   Timers: message age 0, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 3154, received 1
+
+ Port 321 (Port-channel1) of VLAN20 is forwarding
+   Port path cost 12, Port priority 128, Port Identifier 129.65.
+   Designated root has priority 4096, address c402.069a.0002
+   Designated bridge has priority 4096, address c402.069a.0002
+   Designated port id is 129.65, designated path cost 0
+   Timers: message age 0, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 1157, received 0
+
+
+HQ-DSW1#show spanning-tree vlan 30
+
+ VLAN30 is executing the ieee compatible Spanning Tree protocol
+  Bridge Identifier has priority 8192, address c402.069a.0003
+  Configured hello time 2, max age 20, forward delay 15
+  Current root has priority 4096, address c404.078b.0003
+  Root port is 321 (Port-channel1), cost of root path is 12
+  Topology change flag not set, detected flag not set
+  Number of topology changes 3 last change occurred 00:37:02 ago
+          from FastEthernet1/0
+  Times:  hold 1, topology change 35, notification 2
+          hello 2, max age 20, forward delay 15
+  Timers: hello 0, topology change 0, notification 0, aging 300
+
+ Port 41 (FastEthernet1/0) of VLAN30 is forwarding
+   Port path cost 19, Port priority 128, Port Identifier 128.41.
+   Designated root has priority 4096, address c404.078b.0003
+   Designated bridge has priority 8192, address c402.069a.0003
+   Designated port id is 128.41, designated path cost 12
+   Timers: message age 0, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 3164, received 3
+
+ Port 321 (Port-channel1) of VLAN30 is forwarding
+
+
+HQ-DSW2#show spanning-tree vlan 20
+
+ VLAN20 is executing the ieee compatible Spanning Tree protocol
+  Bridge Identifier has priority 8192, address c404.078b.0002
+  Configured hello time 2, max age 20, forward delay 15
+  Current root has priority 4096, address c402.069a.0002
+  Root port is 321 (Port-channel1), cost of root path is 12
+  Topology change flag not set, detected flag not set
+  Number of topology changes 3 last change occurred 01:26:01 ago
+          from FastEthernet1/0
+  Times:  hold 1, topology change 35, notification 2
+          hello 2, max age 20, forward delay 15
+  Timers: hello 0, topology change 0, notification 0, aging 300
+
+ Port 41 (FastEthernet1/0) of VLAN20 is forwarding
+   Port path cost 19, Port priority 128, Port Identifier 128.41.
+   Designated root has priority 4096, address c402.069a.0002
+   Designated bridge has priority 8192, address c404.078b.0002
+   Designated port id is 128.41, designated path cost 12
+   Timers: message age 0, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 2594, received 1
+
+ Port 321 (Port-channel1) of VLAN20 is forwarding
+   Port path cost 12, Port priority 128, Port Identifier 129.65.
+   Designated root has priority 4096, address c402.069a.0002
+   Designated bridge has priority 4096, address c402.069a.0002
+   Designated port id is 129.65, designated path cost 0
+   Timers: message age 2, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 1459, received 1175
+
+HQ-DSW2#show spanning-tree vlan 30
+
+ VLAN30 is executing the ieee compatible Spanning Tree protocol
+  Bridge Identifier has priority 4096, address c404.078b.0003
+  Configured hello time 2, max age 20, forward delay 15
+  We are the root of the spanning tree
+  Topology change flag not set, detected flag not set
+  Number of topology changes 5 last change occurred 00:23:15 ago
+          from FastEthernet1/0
+  Times:  hold 1, topology change 35, notification 2
+          hello 2, max age 20, forward delay 15
+  Timers: hello 0, topology change 0, notification 0, aging 300
+
+ Port 41 (FastEthernet1/0) of VLAN30 is forwarding
+   Port path cost 19, Port priority 128, Port Identifier 128.41.
+   Designated root has priority 4096, address c404.078b.0003
+   Designated bridge has priority 4096, address c404.078b.0003
+   Designated port id is 128.41, designated path cost 0
+   Timers: message age 0, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 2590, received 2
+
+ Port 321 (Port-channel1) of VLAN30 is forwarding
+   Port path cost 12, Port priority 128, Port Identifier 129.65.
+   Designated root has priority 4096, address c404.078b.0003
+   Designated bridge has priority 4096, address c404.078b.0003
+   Designated port id is 129.65, designated path cost 0
+   Timers: message age 0, forward delay 0, hold 0
+   Number of transitions to forwarding state: 1
+   BPDU: sent 2584, received 56
+

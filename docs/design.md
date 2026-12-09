@@ -40,10 +40,62 @@ Address space from the brief: `10.10.0.0/16` (private) and `203.0.113.0/29` (pub
 
 **4.4 GUEST settings.** GUEST uses an external DNS server, so a later ACL can block guests from all internal addresses with no exceptions. GUEST has a 4-hour lease because guest devices come and go often; a long lease would fill the pool with addresses held by devices that have already left.
 
+## Phase 2: Redundancy
+
+Results and captures: [tests/phase2](../tests/phase2/README.md).
+
+### 5. Redundancy and load sharing
+
+**5.1 Add DSW2.** A second distribution switch makes sure that one failed switch cannot take down the whole HQ network (REQ-04).
+
+**5.2 Split the VLANs between the two switches.** DSW1 handles VLANs 10, 20, 40 and 50 and DSW2 handles VLAN 30. The split follows the number of users (about 109 against 120), so traffic is spread across both switches and both of ASW1's uplinks carry traffic.
+
+**5.3 STP root and HSRP active on the same switch.** For each VLAN, the STP root is also the HSRP active router. If they were on different switches, ASW1 would block its direct uplink to the gateway, and frames would have to detour through the other switch and the port-channel. ASW1's trunk table shows the split working: Fa1/0 forwards VLANs 1, 10, 20, 40, 50 and 999, and Fa1/1 forwards VLAN 30 ([02_trunk.txt](../tests/phase2/02_trunk.txt)).
+
+### 6. HSRP
+
+**6.1 Virtual IP = `.1`.** The virtual IP is the gateway address DHCP already hands out, so no PC and no DHCP pool had to change. `.2` and `.3` are the real SVI addresses of DSW1 and DSW2 in each VLAN.
+
+**6.2 Priority 110/100 and preempt on both switches.** The switch that must take over needs `preempt`: without it, a tracked priority drop on the active switch would never hand over the active role. Because each switch is active for some VLANs and standby for others, preempt is set on every group on both switches.
+
+**6.3 Track the uplink with a decrement of 20.** The active switch runs at 110 and the standby at the default 100. A decrement of 10 would only make them equal, and the tie would be decided by the higher IP address, which is not a design choice. A decrement of 20 drops the active switch to 90, clearly below the standby. When DSW1's uplink failed, DSW2 took over with one ping lost (failover case 2).
+
+**6.4 HSRP timers.** Lowering the timers from 3/10 s to 1/3 s made HSRP switch faster, but when DSW1 was stopped the outage stayed at about 48 s in both runs. In GNS3 a stopped node does not take its neighbours' ports down, so ASW1 had to wait for STP (Max Age plus forward delay) before it could reach DSW2. The STP timers hid the HSRP timers.
+Resetting the timers also needed care: after `standby 20 timers` was removed from one switch at a time, both kept 1/3 s, because each learned the timers from the other's hellos, and `standby 20 timers 3 10` had no effect because IOS does not store default values. The fix was to shut down the Vlan20 SVI on both switches, then bring the active switch up first so the group restarted with the defaults.
+
+### 7. EtherChannel between DSW1 and DSW2
+
+**7.1 Two links bundled into one.** Two links protect the DSW1–DSW2 path against a single cable failure, and bundling them stops STP from blocking one of them. In failover case 3, Po1's path cost rose from 12 to 19 (200 → 100 Mbps) when one member went down, but the topology-change count stayed the same, so STP did not recalculate and no ping was lost.
+
+**7.2 `mode on`.** The NM-16ESW offers only `channel-group 1 mode on`, with no LACP. In the feasibility test, shutting a member on only one side lost about half the traffic, because in Dynamips the other side stays up and keeps sending its share into the dead link. On real switches LACP would detect this and remove the member.
+
+### 8. STP
+
+**8.1 Secondary root at priority 8192.** If the primary root fails, the switch that takes over must be the other distribution switch (8192), not ASW1 (default 32768).
+
+**8.2 No PortFast on ASW1's uplinks.** PortFast and BPDU Guard are only on ports that face PCs. With the global BPDU Guard, a PortFast uplink would be err-disabled as soon as it received a BPDU from a DSW. Without the guard, PortFast would let an uplink forward before STP decides which port to block, which could cause a short loop in the ASW1–DSW1–DSW2 triangle.
+
+### 9. Routing and DHCP in Phase 2
+
+**9.1 Two static routes on HQ-R.** HQ-R reaches `10.10.0.0/20` through both `.2` (DSW1) and `.6` (DSW2). The limitation: a static route cannot tell whether its next hop still works if the interface stays up. This is one reason Phase 3 moves to OSPF.
+
+**9.2 DHCP relay on both DSWs.** A DHCP broadcast in a VLAN reaches the SVIs of both switches, so both may relay it to HQ-R. This has not been captured yet.
+
+### 10. What the failover tests showed
+
+| Case | Failure | Outage | What decided the time |
+|---|---|---|---|
+| 1 | HSRP active fails (stop DSW1) | ≈ 48 s (HSRP 3/10 s and 1/3 s) | STP: Max Age 20 s + forward delay 2 × 15 s |
+| 2 | Active's uplink fails | ≈ 2 s (1 ping lost) | HSRP: next hello with the tracked priority |
+| 3 | One EtherChannel member fails | 0 pings lost | Po1 stayed up; no STP change |
+| 4 | ASW1's forwarding uplink fails | ≈ 30 s | STP: forward delay 2 × 15 s |
+| 5 | DSW1 returns | ≈ 28 s (2 of 3 runs) | STP root moves back; HSRP preempt lost no packets |
+
+HSRP and EtherChannel recovered within 0–2 s. The long outages (28–48 s) all came from 802.1D spanning tree. On real switches, Rapid PVST+ would shorten them to a few seconds, and LACP would protect the EtherChannel against one-sided failures.
+
 ## Later phases (to be written)
 
 - Why the branch gets its own DHCP pool (Phase 3)
-- Why the STP root and HSRP active must be the same switch (Phase 2)
 - Why OSPF instead of static routes or RIP (Phase 3)
 - Why the ACLs sit where they do, and why on both DSWs (Phase 4)
-- What would change on real hardware (Rapid PVST+, LACP, separate firewall, ...)
+- What else would change on real hardware (separate firewall, ...)
