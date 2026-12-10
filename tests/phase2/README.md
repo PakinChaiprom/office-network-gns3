@@ -5,18 +5,9 @@ Configs: [`configs/phase2/`](../../configs/phase2/) · Design decisions: [docs/d
 
 ## Layout
 
-```
-                 HQ-R
-         Fa0/0 /      \ Fa1/0
-   10.10.255.0/30    10.10.255.4/30
-            /            \
-       HQ-DSW1 ══Po1══ HQ-DSW2        Po1 = Fa1/14 + Fa1/15 (mode on)
-       Fa1/0  \        /  Fa1/0
-               \      /
-          Fa1/0 HQ-ASW1 Fa1/1
-                   |
-         FIN · OPS · GUEST · IT
-```
+![Phase 2 topology](topology-phase2.png)
+
+Po1 = Fa1/14 + Fa1/15 on both DSWs (`channel-group 1 mode on`).
 
 | VLAN | STP root (priority 4096) | HSRP active (priority 110) | Backup (STP 8192 / HSRP 100) |
 |---|---|---|---|
