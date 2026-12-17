@@ -1,0 +1,23 @@
+ทดสอบ: Static route ไม่รู้ว่า DSW1 ดับ
+PC ที่ใช้: 10.10.0.203  exact-route ก่อนทำ: next hop 10.10.255.2
+Capture: สาย PC FIN และสาย HQ-R Fa0/0 – DSW1 Fa0/0
+
+หลัง Stop DSW1 (2 นาที):
+- ping กลับมาไหม: NO   ถ้ากลับมา หลังกี่วินาที: -
+- show ip route 10.10.0.0 (HQ-R): next hop 10.10.255.6, *10.10.255.2
+- HQ-R Fa0/0 line protocol: up
+- exact-route หลังทำ: next hop 10.10.255.2
+- capture สาย HQ-R–DSW1: seq 1–29 ไป-กลับปกติ; seq 30–85 ไม่มี packet (~113 s);
+  seq 86–176 มีแต่ echo reply ไม่มี request → request มาทาง DSW2 แต่ reply ถูกส่งไป DSW1 (black-hole)
+- PC: reply สุดท้าย seq 29, หลังจากนั้นไม่ได้ reply อีกเลยจน seq 176 (~5 นาที)
+
+สิ่งที่เห็น / ข้อสงสัย:
+- After stopping DSW1, ping was lost and never came back. The HQ-R–DSW1 capture shows HQ-R
+  still sending echo replies out Fa0/0 toward DSW1, because Fa0/0 stays up even when DSW1 is
+  stopped (Dynamips limitation), so the static route to 10.10.255.2 is never removed.
+- Open question: the ~113 s with no requests reaching HQ-R is longer than Phase 2 case 1 (~48 s).
+  Not investigated (would need a capture on the DSW2 side).
+
+Files:
+- 01_pc_fin.pcapng   : PC FIN link (FIN Ethernet0 – HQ-ASW1)
+- 01_hqr_dsw1.pcapng : HQ-R Fa0/0 – HQ-DSW1 Fa0/0
